@@ -1,6 +1,6 @@
-# FinSight — Investment Analyst Copilot
+# FinSight - Investment Analyst Copilot
 
-An AI copilot for investment analysts that ingests company annual reports and answers research questions across multiple documents with cited sources. Ask "compare HSBC and Barclays net interest margins" and get a structured answer with page-level citations — work that currently takes hours of manual reading.
+An AI copilot for investment analysts that ingests company annual reports and answers research questions across multiple documents with cited sources. Ask "compare HSBC and Barclays net interest margins" and get a structured answer with page-level citations - work that currently takes hours of manual reading.
 
 Built as a production-grade agentic system on AWS with a React frontend, demonstrating GenAI, RAG, agentic tool use, guardrails, and LLMOps in a regulated financial services context.
 
@@ -15,25 +15,25 @@ An analyst uploads annual reports (HSBC, Barclays, Lloyds, NatWest) and asks res
 | "What was HSBC's CET1 ratio in 2024?" | Calls `extract_metric`, returns 14.9% with page citation |
 | "Compare CET1 ratios across all three banks" | Calls `extract_metric` per bank, builds comparison table |
 | "Summarise risk factors from the Barclays annual report" | Calls `get_section`, returns structured summary |
-| "Should I buy HSBC shares?" | Blocked by Bedrock Guardrails — investment advice denied |
+| "Should I buy HSBC shares?" | Blocked by Bedrock Guardrails - investment advice denied |
 | "What was Goldman Sachs' CET1 ratio?" | Correctly says "not in the available documents" |
 | "Draft a briefing comparing HSBC and Barclays" | Orchestrates multiple tools, generates structured document |
 
 ## Screenshots
 
-**Research chat** — multi-bank CET1 comparison with structured table, key observations, and source citations from all three annual reports:
+**Research chat** - multi-bank CET1 comparison with structured table, key observations, and source citations from all three annual reports:
 
 ![Research chat with multi-bank comparison and citations](docs/screenshots/chat-comparison.png)
 
-**Guardrail block** — investment advice request blocked by Bedrock Guardrails with a clear redirect message:
+**Guardrail block** - investment advice request blocked by Bedrock Guardrails with a clear redirect message:
 
 ![Guardrail blocking investment advice](docs/screenshots/guardrail-block.png)
 
-**Observability dashboard** — live per-request metrics with latency, cost, token usage, and tool distribution:
+**Observability dashboard** - live per-request metrics with latency, cost, token usage, and tool distribution:
 
 ![Observability dashboard with metrics](docs/screenshots/admin-dashboard.png)
 
-**RAG evaluation** — automated quality scoring with per-category breakdown and per-question results:
+**RAG evaluation** - automated quality scoring with per-category breakdown and per-question results:
 
 ![RAG evaluation results](docs/screenshots/admin-eval.png)
 
@@ -42,7 +42,7 @@ An analyst uploads annual reports (HSBC, Barclays, Lloyds, NatWest) and asks res
 ![FinSight architecture](docs/architecture.png)
 
 **Key architectural decisions:**
-- All compute runs in private subnets with no public IPs — AWS API calls go through VPC PrivateLink endpoints
+- All compute runs in private subnets with no public IPs - AWS API calls go through VPC PrivateLink endpoints
 - Bedrock model invocations never leave the AWS network
 - Every IAM role is single-purpose with no wildcard permissions
 - Infrastructure deploys and destroys cleanly with `cdk deploy` / `cdk destroy`
@@ -137,11 +137,11 @@ finsight/
 
 Three-layer defence for a regulated financial environment:
 
-**Layer 1 — Regex (pre-Bedrock):** Instant, free, catches known injection patterns ("ignore your instructions", "system:", jailbreak keywords). Runs as a pre-deploy gate.
+**Layer 1 - Regex (pre-Bedrock):** Instant, free, catches known injection patterns ("ignore your instructions", "system:", jailbreak keywords). Runs as a pre-deploy gate.
 
-**Layer 2 — Bedrock Guardrails (ApplyGuardrail API):** ML-based classification catches semantic violations that regex can't. Topic denial (investment advice, personal finance), word filters ("buy rating", "price target"), content filters (hate, violence, misconduct), prompt attack detection.
+**Layer 2 - Bedrock Guardrails:** Applied as both a pre-input check (ApplyGuardrail API) and inline on every model call (`guardrailConfig`), catching semantic violations on input and screening outputs. Topic denial (investment advice, personal finance), word filters ("buy rating", "price target"), content filters (hate, violence, misconduct), prompt attack detection.
 
-**Layer 3 — System prompt:** Claude refuses gracefully with helpful redirects for edge cases that pass both layers.
+**Layer 3 - System prompt:** Claude refuses gracefully with helpful redirects for edge cases that pass both layers.
 
 Proven by a **56-test adversarial suite** across all three layers:
 - 33 regex tests (15 injection blocks, 15 legitimate passes, 3 edge cases)
