@@ -125,7 +125,18 @@ def get_metrics(days: int = 7, limit: int = 200) -> dict:
         return {"requests": [], "aggregates": {}}
 
     if not items:
-        return {"requests": [], "aggregates": {}}
+        return {
+            "requests": [],
+            "aggregates": {
+                "totalRequests": 0,
+                "blockedRequests": 0,
+                "errorRequests": 0,
+                "latency": {"p50": 0, "p95": 0, "p99": 0, "avg": 0},
+                "cost": {"total": 0, "avg": 0, "max": 0},
+                "tokens": {"totalInput": 0, "totalOutput": 0, "avgInput": 0, "avgOutput": 0},
+                "tools": {"avgCallsPerRequest": 0, "frequency": {}},
+            },
+        }
 
     # Sort by timestamp descending
     items.sort(key=lambda x: x.get("timestamp", ""), reverse=True)
