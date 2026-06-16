@@ -15,11 +15,20 @@ bedrock = boto3.client("bedrock-runtime", region_name=AWS_REGION)
 
 MAX_ITERATIONS = 15
 
+_GUARDRAIL_ID = os.environ.get("GUARDRAIL_ID", "")
+_GUARDRAIL_VERSION = os.environ.get("GUARDRAIL_VERSION", "DRAFT")
+
 _CONVERSE_PARAMS = {
     "system": [{"text": ANALYST_PERSONA}],
     "toolConfig": {"tools": TOOL_SPECS},
     "inferenceConfig": {"maxTokens": 4096, "temperature": 0.1},
 }
+
+if _GUARDRAIL_ID:
+    _CONVERSE_PARAMS["guardrailConfig"] = {
+        "guardrailIdentifier": _GUARDRAIL_ID,
+        "guardrailVersion": _GUARDRAIL_VERSION,
+    }
 
 
 def _sse(event: dict) -> str:
