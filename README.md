@@ -19,6 +19,10 @@ An analyst uploads annual reports (HSBC, Barclays, Lloyds, NatWest) and asks res
 | "What was Goldman Sachs' CET1 ratio?" | Correctly says "not in the available documents" |
 | "Draft a briefing comparing HSBC and Barclays" | Orchestrates multiple tools, generates structured document |
 
+## Demo
+
+![FinSight Demo](docs/screenshots/finsight-demo.gif)
+
 ## Screenshots
 
 **Research chat** - multi-bank CET1 comparison with structured table, key observations, and source citations from all three annual reports:
