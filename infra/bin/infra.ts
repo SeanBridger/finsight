@@ -2,6 +2,7 @@
 import * as cdk from 'aws-cdk-lib/core';
 import { ComputeStack } from '../lib/compute-stack';
 import { DataStack } from '../lib/data-stack';
+import { EndpointsStack } from '../lib/endpoints-stack';
 import { FrontendStack } from '../lib/frontend-stack';
 import { GuardrailStack } from '../lib/guardrail-stack';
 import { KnowledgeBaseStack } from '../lib/knowledge-base-stack';
@@ -17,6 +18,8 @@ const env = {
 };
 
 const networking = new NetworkingStack(app, 'FinsightNetworking', { env });
+new EndpointsStack(app, 'FinsightEndpoints', { env, vpc: networking.vpc }).addDependency(networking);
+
 const data = new DataStack(app, 'FinsightData', { env });
 const guardrail = new GuardrailStack(app, 'FinsightGuardrail', { env });
 
