@@ -275,18 +275,9 @@ def research_query_stream(question: str):
 
 def chat(message: str) -> str:
     """Direct Claude call without RAG — used for non-research queries."""
-    body = json.dumps(
-        {
-            "anthropic_version": "bedrock-2023-05-31",
-            "max_tokens": 1024,
-            "messages": [{"role": "user", "content": message}],
-        }
-    )
-
-    response = bedrock.invoke_model(
+    response = bedrock.converse(
         modelId=config.chat_model,
-        contentType="application/json",
-        accept="application/json",
-        body=body,
+        messages=[{"role": "user", "content": [{"text": message}]}],
+        inferenceConfig={"maxTokens": 1024},
     )
-    return json.loads(response["body"].read())["content"][0]["text"]
+    return response["output"]["message"]["content"][0]["text"]
