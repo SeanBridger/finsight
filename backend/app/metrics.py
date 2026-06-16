@@ -13,7 +13,7 @@ from decimal import Decimal
 from typing import Any
 
 import boto3
-from boto3.dynamodb.conditions import Key
+from boto3.dynamodb.conditions import Attr
 
 logger = logging.getLogger(__name__)
 _cw_client = None
@@ -116,7 +116,7 @@ def get_metrics(days: int = 7, limit: int = 200) -> dict:
     # Scan recent items (fine for portfolio scale)
     try:
         response = _get_table().scan(
-            FilterExpression=Key("date").gte(cutoff),
+            FilterExpression=Attr("date").gte(cutoff),
             Limit=limit,
         )
         items = response.get("Items", [])
